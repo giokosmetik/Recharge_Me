@@ -1,0 +1,781 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap">
+<style>
+/* ── Landing Convention Recharge Me ──────────────────────────────
+   Tutto il CSS vive sotto #rcm-convention: nessuna regola esce e
+   nessuna regola del tema entra (un id batte qualsiasi classe). */
+
+/* Il tema incapsula page.content in .container--md dentro .padding--section
+   e stampa un <h1> col titolo pagina: qui li neutralizziamo, ma solo
+   per il container che ospita questa landing. */
+.rich-text:has(#rcm-convention){padding:0!important}
+.padding--section:has(#rcm-convention){padding:0!important}
+.container:has(#rcm-convention){max-width:100%!important;width:100%!important;padding:0!important;margin:0!important;gap:0!important}
+.container:has(#rcm-convention) > h1.heading{display:none}
+.rte:has(#rcm-convention){max-width:none!important;margin:0!important;padding:0!important}
+
+#rcm-convention{
+  /* occupa tutta la larghezza resa disponibile dalle regole qui sopra:
+     niente 100vw, così non compare mai scroll orizzontale da scrollbar */
+  box-sizing:border-box;width:100%;display:block;text-align:initial;
+}
+/* l'header del tema è sticky: gli anchor non devono finirci sotto */
+#rcm-convention [id]{scroll-margin-top:96px}
+
+#rcm-convention{
+  /* Palette Recharge Me — bianco caldo, charcoal, azzurrini. Tema unico chiaro: il brand non ammette fondi scuri. */
+  &{
+    color-scheme:light;
+    --paper:#FDFCFA;
+    --wash:#EAF6F9;
+    --wash-soft:#F4FAFC;
+    --ink:#2C2C2A;
+    --deep:#1D2226;
+    --mute:#71797B;
+    --cyan:#5FB4D3;
+    --cyan-dark:#4A9CBB;
+    --rule:#D7E7ED;
+    --rule-strong:#2C2C2A;
+  }
+
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  &{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-weight:300;margin:0;line-height:1.14;text-wrap:balance;letter-spacing:-.012em;color:var(--ink)}
+  p{margin:0}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  b,strong{font-weight:600}
+
+  .wrap{max-width:1000px;margin:0 auto;padding-inline:24px}
+  .col{max-width:66ch;margin-inline:auto}
+  section{padding-block:clamp(56px,8vw,104px)}
+  .center{text-align:center}
+  .eyebrow{font-size:12px;font-weight:400;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
+
+  .route{display:flex;align-items:center;gap:16px;max-width:520px;margin:0 auto}
+  .route i{flex:1;height:1px;background:repeating-linear-gradient(90deg,var(--cyan) 0 7px,transparent 7px 14px);opacity:.85}
+  .route span{color:var(--cyan);font-size:17px;line-height:1}
+
+  /* ─── CTA riutilizzabile ───────────────────────────── */
+  .btn{
+    display:inline-block;font-family:inherit;font-weight:600;font-size:15px;
+    letter-spacing:.06em;text-transform:uppercase;text-decoration:none;text-align:center;
+    padding:17px 42px;border:1px solid var(--cyan);background:var(--cyan);color:var(--deep);
+    cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease;
+  }
+  .btn:hover{background:var(--cyan-dark);border-color:var(--cyan-dark);color:var(--paper)}
+  .btn[disabled]{opacity:.6;cursor:default}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--ink)}
+  .btn-line:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{
+    outline:2px solid var(--cyan-dark);outline-offset:3px;
+  }
+  .cta-block{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
+  .urgency{font-size:13.5px;color:var(--mute);line-height:1.6}
+  .urgency b{color:var(--ink)}
+  .cta-mid{
+    max-width:900px;margin-inline:auto;padding-top:clamp(34px,4.5vw,48px);
+    border-top:1px solid var(--rule);
+  }
+
+  /* barra fissa su telefono */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+    background:var(--paper);border-top:1px solid var(--rule);
+    padding:11px 16px calc(11px + env(safe-area-inset-bottom));
+    box-shadow:0 -8px 24px -18px rgba(29,34,38,.5);
+  }
+  .sticky .btn{width:100%;padding-block:15px}
+  .sticky small{display:block;text-align:center;font-size:11.5px;color:var(--mute);margin-top:7px}
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero{padding-block:clamp(40px,5.5vw,68px) clamp(30px,4vw,48px)}
+  .mark{width:74px;height:auto;margin:0 auto 16px}
+  .payoff{font-style:italic;font-weight:300;font-size:14px;color:var(--mute);margin-bottom:clamp(30px,4.5vw,48px)}
+  .hero h1{font-size:clamp(38px,7vw,76px);margin:0}
+  .hero .kicker{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan-dark);margin-top:20px;font-weight:400;line-height:2}
+  .takeaways{
+    list-style:none;margin:clamp(28px,3.8vw,40px) auto 0;padding:0;
+    max-width:44ch;text-align:left;display:grid;gap:12px;
+  }
+  .takeaways li{
+    font-size:clamp(17px,2.1vw,19.5px);line-height:1.45;
+    padding-left:26px;position:relative;
+  }
+  .takeaways li::before{
+    content:"";position:absolute;left:0;top:.62em;width:13px;height:1px;background:var(--cyan);
+  }
+  .takeaways li b{font-weight:600}
+  .hero-sub{color:var(--mute);max-width:58ch;margin:clamp(24px,3vw,32px) auto 0;font-size:16px}
+  .hero .cta-block{margin-top:clamp(28px,3.6vw,38px)}
+
+  /* ─── CARTA D'IMBARCO ──────────────────────────────── */
+  .pass-sec{padding-block:0 clamp(52px,7vw,88px)}
+  .pass-lab{text-align:center;margin-bottom:18px;font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
+  .pass-img{
+    max-width:880px;margin-inline:auto;width:100%;
+    background:var(--wash);
+    box-shadow:0 24px 48px -36px rgba(29,34,38,.45);
+  }
+
+  /* ─── PERCHÉ ESSERCI ───────────────────────────────── */
+  .why{background:var(--wash);border-block:1px solid var(--rule)}
+  .reasons{
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3.8vw,46px);
+    max-width:900px;margin-inline:auto;text-align:left;
+  }
+  .reason{border-top:2px solid var(--cyan);padding-top:18px}
+  .reason h3{font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;line-height:1.4}
+  .reason p{color:var(--mute);font-size:16px}
+  .reason p + p{margin-top:12px}
+  .why-close{
+    max-width:60ch;margin:clamp(38px,5vw,56px) auto 0;padding-top:clamp(30px,4vw,40px);
+    border-top:1px solid var(--rule);text-align:center;
+  }
+  .why-close p{font-size:clamp(18px,2.3vw,21px);line-height:1.5}
+  .why-close p + p{margin-top:16px}
+  .signature{width:230px;height:auto;margin:34px auto 0}
+  .sign-role{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:12px}
+
+  /* ─── TESTATE ──────────────────────────────────────── */
+  .sec-head{margin-bottom:clamp(30px,4.5vw,52px)}
+  .sec-head .eyebrow{display:block;margin-bottom:16px}
+  .sec-head h2{font-size:clamp(28px,4.6vw,46px)}
+  .sec-head h2 b{font-weight:600}
+  .sec-head p{color:var(--mute);margin-top:18px;max-width:60ch;margin-inline:auto}
+
+  /* ─── VOCI DAL CAMPO ───────────────────────────────── */
+  .voices{background:var(--wash-soft);border-block:1px solid var(--rule)}
+  .rail{
+    display:grid;grid-auto-flow:column;grid-auto-columns:minmax(230px,1fr);
+    gap:clamp(12px,1.8vw,18px);max-width:960px;margin-inline:auto;
+    overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;
+    scrollbar-width:thin;
+  }
+  .rail > *{scroll-snap-align:start}
+  .vcard{background:var(--paper);border:1px solid var(--rule);text-align:left}
+  .vthumb{
+    width:100%;aspect-ratio:9/16;display:block;
+    background:var(--wash);object-fit:cover;border-bottom:1px solid var(--rule);
+  }
+  .vcard .vbody{padding:14px 16px 16px}
+  .vcard .vbody .who{font-size:15px;color:var(--ink);font-weight:600;letter-spacing:.02em}
+  .rail-note{text-align:center;font-size:13px;color:var(--mute);margin-top:18px;display:none}
+
+  /* ─── PIANO DI VOLO ────────────────────────────────── */
+  .plan{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,54px);max-width:860px;margin-inline:auto}
+  .plan-day{border-top:2px solid var(--rule-strong);padding-top:18px}
+  .plan-day h3{font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}
+  .plan-line{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+  .plan-line:last-child{border-bottom:0}
+  .plan-line .h{font-weight:600;font-size:14.5px;min-width:56px;font-variant-numeric:tabular-nums;color:var(--cyan-dark)}
+  .plan-line .d{font-size:15.5px;color:var(--mute)}
+  .dress{
+    max-width:860px;margin:clamp(30px,4vw,44px) auto 0;padding:26px clamp(20px,3vw,30px);
+    background:var(--wash-soft);border:1px solid var(--rule);
+    display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,38px);
+  }
+  .dress .eyebrow{grid-column:1/-1;margin-bottom:-6px}
+  .dress p{font-size:15.5px;color:var(--mute)}
+  .dress p b{color:var(--ink)}
+
+  /* ─── OBLÒ ─────────────────────────────────────────── */
+  .hall{background:var(--wash);border-block:1px solid var(--rule);text-align:center}
+  .window{
+    width:min(340px,70vw);aspect-ratio:3/4;margin:0 auto clamp(30px,4vw,44px);
+    border-radius:44%/30%;
+    background:#DCEEF5 url("https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-window.jpg?v=1789547434") center/cover no-repeat;
+    border:9px solid var(--paper);
+    box-shadow:0 0 0 1px var(--rule),0 18px 40px -26px rgba(29,34,38,.4);
+    position:relative;overflow:hidden;
+  }
+  .window::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(112deg,rgba(255,255,255,.34) 0 26%,rgba(255,255,255,0) 44%),
+      linear-gradient(180deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 38%,rgba(253,252,250,.30) 100%);
+  }
+  .window-cap{
+    position:absolute;left:0;right:0;bottom:10%;z-index:2;
+    font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--deep);opacity:.55;
+  }
+  .hall h2{font-size:clamp(27px,4.6vw,46px);margin:0 auto 24px;max-width:22ch}
+  .hall h2 b{font-weight:600;color:var(--cyan-dark)}
+  .hall p{color:var(--mute);max-width:58ch;margin-inline:auto}
+  .hall p + p{margin-top:14px}
+  .hall .last{color:var(--ink);font-size:18px;margin-top:22px}
+
+  /* ─── OSPITI ───────────────────────────────────────── */
+  .reveal{
+    max-width:840px;margin:0 auto;background:var(--wash);border:1px solid var(--cyan);
+    display:grid;grid-template-columns:260px 1fr;gap:clamp(22px,3.4vw,36px);
+    align-items:center;text-align:left;
+    padding:clamp(22px,3.2vw,30px);
+  }
+  .reveal-photo{width:100%;height:auto;border:1px solid var(--rule)}
+  .reveal .tag{
+    display:inline-block;font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--paper);background:var(--cyan-dark);padding:5px 14px;margin-bottom:20px;
+  }
+  .reveal h3{font-weight:600;font-size:clamp(24px,3.6vw,33px);margin-bottom:14px}
+  .reveal p{color:var(--mute);font-size:16px}
+  .reveal p + p{margin-top:12px}
+  .reveal .next{
+    margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);
+    font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan-dark);
+  }
+  .past{max-width:760px;margin:clamp(40px,5.5vw,62px) auto 0;text-align:center}
+  .past .eyebrow{display:block;margin-bottom:22px}
+  .past-names{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:0;
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  }
+  .past-names span{
+    padding:16px clamp(16px,3vw,28px);font-size:clamp(15px,2vw,18px);font-weight:600;
+    border-right:1px solid var(--rule);
+  }
+  .past-names span:last-child{border-right:0}
+  .past-note{color:var(--mute);font-size:15px;margin-top:20px;max-width:56ch;margin-inline:auto}
+
+  /* ─── GATE ─────────────────────────────────────────── */
+  .hotel-img{
+    max-width:900px;margin:0 auto clamp(28px,4vw,40px);width:100%;
+    border:1px solid var(--rule);
+  }
+  .venue-card{
+    max-width:640px;margin:0 auto;background:var(--wash);border:1px solid var(--rule);
+    padding:clamp(26px,4vw,38px);text-align:center;
+  }
+  .venue-card .stars{font-size:15px;letter-spacing:.34em;color:var(--cyan-dark);display:block;margin-bottom:14px}
+  .venue-card h3{font-weight:600;font-size:clamp(23px,3.4vw,30px);margin-bottom:8px}
+  .venue-card address{font-style:italic;font-size:15px;color:var(--mute);display:block}
+  .venue-card .maps{
+    display:inline-block;margin-top:16px;font-size:13.5px;color:var(--ink);
+    text-decoration:none;border-bottom:1px solid var(--cyan);padding-bottom:2px;
+  }
+  .venue-card .maps:hover{border-bottom-color:var(--ink)}
+  .venue-copy{max-width:58ch;margin:clamp(26px,3.6vw,36px) auto 0}
+  .venue-copy p{color:var(--mute)}
+  .venue-copy p + p{margin-top:16px}
+  .rooms-note{
+    max-width:58ch;margin:clamp(24px,3.4vw,32px) auto 0;padding-top:20px;border-top:1px solid var(--rule);
+    font-size:14.5px;color:var(--mute);
+  }
+
+  /* ─── BIGLIETTO ────────────────────────────────────── */
+  .fare{background:var(--wash);border-block:1px solid var(--rule);text-align:center}
+  .price-box{
+    max-width:520px;margin:clamp(24px,3.4vw,32px) auto 0;
+    background:var(--paper);border:1px solid var(--cyan);
+    padding:clamp(32px,5vw,48px) clamp(24px,4vw,40px);
+  }
+  .amount{font-size:clamp(56px,9vw,82px);font-weight:300;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .amount b{font-weight:300}
+  .fare-lede{font-size:clamp(17px,2.2vw,21px);margin:16px auto 0;max-width:24ch;line-height:1.4;color:var(--mute)}
+  .fare-copy{color:var(--mute);max-width:56ch;margin:clamp(24px,3.4vw,30px) auto 0}
+  .single-note{font-size:14.5px;color:var(--mute);max-width:56ch;margin:14px auto 0}
+  details.terms{
+    border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    max-width:640px;margin:clamp(28px,3.6vw,38px) auto 0;text-align:left;
+  }
+  details.terms summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
+  details.terms summary::-webkit-details-marker{display:none}
+  details.terms summary::after{content:"+";font-size:19px;font-weight:300;color:var(--cyan-dark)}
+  details.terms[open] summary::after{content:"–"}
+  details.terms .body{padding-bottom:22px}
+  details.terms ul{margin:0;padding-left:20px;display:grid;gap:11px}
+  details.terms li{font-size:14.5px;color:var(--mute);line-height:1.6}
+
+  /* ─── CHECK-IN ─────────────────────────────────────── */
+  .checkin{text-align:center}
+  .checkin h2{font-size:clamp(28px,4.8vw,48px);margin-bottom:18px}
+  .checkin h2 b{font-weight:600;color:var(--cyan-dark)}
+  .checkin .when{
+    font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan-dark);
+    line-height:2;margin-bottom:26px;
+  }
+  .checkin .sub{color:var(--mute);max-width:54ch;margin:0 auto 34px;font-size:17px}
+  .wa-num{font-size:14px;color:var(--mute);margin-top:16px}
+  .wa-num a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--cyan);padding-bottom:1px}
+  .wa-num a:hover{border-bottom-color:var(--ink)}
+  .form-note{font-size:13.5px;color:var(--mute);margin-top:14px}
+  form{
+    display:grid;grid-template-columns:1fr 1fr;gap:24px 16px;
+    max-width:620px;margin:0 auto;text-align:left;
+    background:var(--wash-soft);border:1px solid var(--rule);padding:clamp(22px,3.4vw,30px);
+  }
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+  .field input,.field select{
+    font-family:inherit;font-size:16px;font-weight:300;color:var(--ink);
+    background:var(--paper);border:1px solid var(--rule);padding:13px 15px;width:100%;border-radius:0;
+    transition:border-color .16s ease;
+  }
+  .field input::placeholder{color:var(--mute);opacity:.75}
+  .field input:focus,.field select:focus{border-color:var(--cyan);outline:none}
+  form .btn{grid-column:1/-1;justify-self:center;margin-top:8px}
+  form .callback{grid-column:1/-1;text-align:center;font-size:13.5px;color:var(--mute);margin-top:-2px}
+  .thanks{
+    max-width:620px;margin:0 auto;background:var(--wash);border:1px solid var(--cyan);
+    padding:clamp(30px,4.6vw,44px) clamp(22px,4vw,36px);
+  }
+  .thanks h3{font-weight:600;font-size:clamp(22px,3.2vw,28px);margin-bottom:14px}
+  .thanks p{color:var(--mute)}
+  .thanks p + p{margin-top:12px}
+
+  footer{border-top:1px solid var(--rule);padding-block:36px;color:var(--mute);font-size:13.5px}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  .foot .fm{letter-spacing:.22em;text-transform:uppercase;color:var(--ink);font-size:11.5px}
+
+  @media (max-width:840px){
+    .reasons,.plan,.dress{grid-template-columns:1fr}
+    .rail-note{display:block}
+    .reveal{grid-template-columns:1fr;text-align:center}
+    .reveal-photo{max-width:260px;margin-inline:auto}
+  }
+  @media (max-width:760px){
+    .sticky{display:block}
+    &{padding-bottom:96px}
+  }
+  @media (max-width:560px){
+    &{font-size:16px}
+    form{grid-template-columns:1fr}
+    .btn{width:100%;padding-inline:20px}
+    .past-names span{border-right:0;border-bottom:1px solid var(--rule);width:100%}
+    .past-names span:last-child{border-bottom:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  /* reset difensivi contro gli stili .rte del tema */
+  & ul,& ol{margin:0;padding:0;list-style:none}
+  & details.terms ul{padding-left:20px;list-style:disc;margin:0}
+  & video{display:block;max-width:100%}
+  & button,& input,& select,& textarea{font-family:inherit;margin:0}
+  & table{border:0}
+}
+</style>
+
+<div id="rcm-convention">
+<header class="hero">
+  <div class="wrap center">
+    <img class="mark" src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-logo.png?v=1789548081" alt="Recharge Me" width="201" height="286">
+    <p class="payoff">The Science of Skin Longevity</p>
+
+    <h1>Skin Longevity in Action</h1>
+    <p class="kicker">Convention Nazionale Recharge Me<br>Milano Marittima · 11–12 ottobre 2026</p>
+
+    <ul class="takeaways">
+      <li>Un <b>metodo applicabile in cabina</b> da subito</li>
+      <li>I <b>prossimi lanci Recharge Me</b> in anteprima</li>
+      <li>Quota di <b>240 € interamente restituita</b> in prodotti Recharge Me</li>
+    </ul>
+
+    <p class="hero-sub">
+      Due giornate dedicate all'evoluzione dell'estetica professionale, per approfondire
+      un approccio alla pelle fondato su ricerca, metodo e protocolli, scoprire nuove
+      opportunità per il centro estetico e conoscere in anteprima i prossimi lanci Recharge Me.
+    </p>
+
+    <div class="cta-block">
+      <a class="btn" href="#checkin">Prenota il tuo posto</a>
+      <p class="urgency">Iscrizioni aperte fino al <b>24 settembre</b> · Posti e camere limitati</p>
+    </div>
+  </div>
+</header>
+
+<div class="pass-sec">
+  <div class="wrap">
+    <p class="pass-lab">Carta d'imbarco</p>
+    <img class="pass-img" src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-boarding-pass.png?v=1789547435"
+         alt="Carta d'imbarco Recharge Me: Longevity in Action verso Milano Marittima, imbarco domenica 11 ottobre, decollo 14:00, volo RCM 1112, classe Longevity, gate Hotel Premier &amp; Suites, Via VII Traversa Mare 15"
+         width="1800" height="808">
+  </div>
+</div>
+
+<section class="why">
+  <div class="wrap center">
+    <div class="sec-head">
+      <p class="eyebrow">Salire a bordo</p>
+      <h2>Perché <b>esserci</b></h2>
+      <p>Due giornate per portare la Skin Longevity nel tuo lavoro, concretamente.</p>
+    </div>
+
+    <div class="reasons">
+      <div class="reason">
+        <h3>Un metodo da applicare</h3>
+        <p>
+          Non semplici contenuti da ascoltare, ma strumenti per comprendere meglio la pelle,
+          costruire percorsi coerenti e valorizzare il risultato all'interno del centro.
+        </p>
+        <p>
+          L'obiettivo è trasformare i principi della Skin Longevity in un metodo professionale
+          applicabile alla cabina, alla consulenza e alla relazione con la cliente.
+        </p>
+      </div>
+
+      <div class="reason">
+        <h3>Le novità Recharge Me in anteprima</h3>
+        <p>
+          La Convention sarà il momento ufficiale di presentazione dei nuovi progetti
+          e dei prossimi lanci Recharge Me.
+        </p>
+        <p>
+          Prodotti, protocolli e strumenti sviluppati per ampliare le possibilità di trattamento
+          e continuare a evolvere il Sistema Skin Longevity.
+        </p>
+      </div>
+
+      <div class="reason">
+        <h3>Scienza, ricerca e visione</h3>
+        <p>
+          Medici, ricercatori e professionisti approfondiranno alcuni dei temi che stanno
+          ridefinendo il rapporto tra longevità, benessere, nutrizione e qualità della pelle.
+        </p>
+        <p>
+          Un confronto multidisciplinare per comprendere non soltanto cosa sta cambiando,
+          ma soprattutto quale impatto può avere sul futuro dell'estetica professionale.
+        </p>
+      </div>
+
+      <div class="reason">
+        <h3>Confronto e crescita professionale</h3>
+        <p>
+          Professionisti provenienti da tutta Italia riuniti nello stesso luogo.
+          Due giornate per condividere esperienze, confrontarsi e osservare il proprio lavoro
+          da una prospettiva più ampia.
+        </p>
+        <p>
+          Perché crescere significa anche uscire dalla quotidianità dell'istituto e tornare
+          con nuove competenze, nuove idee e una visione più chiara del proprio posizionamento.
+        </p>
+      </div>
+    </div>
+
+    <div class="why-close">
+      <p>
+        E poi c'è una cosa che di solito non ti capita: tutto l'anno sei tu a ricaricare
+        le persone che entrano nel tuo istituto.
+      </p>
+      <p><b>Per due giorni, tocca a te.</b></p>
+      <p>
+        L'unica cosa che ti chiediamo di portare è lo spazio vuoto in valigia — perché
+        da un viaggio vero non si torna mai con lo stesso bagaglio.
+      </p>
+      <img class="signature" src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-firma.png?v=1789548081" alt="Giorgia Del Medico" width="607" height="105">
+      <p class="sign-role">Founder Recharge Me</p>
+    </div>
+
+    <div class="cta-block cta-mid" style="margin-top:clamp(40px,5vw,58px)">
+      <a class="btn" href="#checkin">Prenota il tuo posto</a>
+      <p class="urgency">Iscrizioni aperte fino al <b>24 settembre</b></p>
+    </div>
+  </div>
+</section>
+
+<section class="voices">
+  <div class="wrap center">
+    <div class="sec-head">
+      <p class="eyebrow">Chi c'è già stato</p>
+      <h2>Le parole di chi <b>ha fatto questo percorso</b></h2>
+      <p>Professioniste che hanno seguito la formazione Recharge Me raccontano cosa è cambiato nel loro lavoro.</p>
+    </div>
+
+    <div class="rail">
+      <div class="vcard">
+        <video class="vthumb" controls preload="none" playsinline poster="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-poster-monica.jpg?v=1789547434">
+          <source src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-monica.mp4?v=1789547436" type="video/mp4">
+        </video>
+        <div class="vbody"><p class="who">Monica</p></div>
+      </div>
+      <div class="vcard">
+        <video class="vthumb" controls preload="none" playsinline poster="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-poster-francesca.jpg?v=1789547435">
+          <source src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-francesca.mp4?v=1789547437" type="video/mp4">
+        </video>
+        <div class="vbody"><p class="who">Francesca</p></div>
+      </div>
+      <div class="vcard">
+        <video class="vthumb" controls preload="none" playsinline poster="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-poster-daiana.jpg?v=1789547434">
+          <source src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-daiana.mp4?v=1789547437" type="video/mp4">
+        </video>
+        <div class="vbody"><p class="who">Daiana</p></div>
+      </div>
+                </div>
+    <p class="rail-note">Scorri per vederle tutte</p>
+  </div>
+</section>
+
+<section id="piano">
+  <div class="wrap center">
+    <div class="sec-head">
+      <p class="eyebrow">Piano di volo</p>
+      <h2>Due giornate di formazione, <b>confronto e crescita professionale</b></h2>
+    </div>
+
+    <div class="plan" style="text-align:left">
+      <div class="plan-day">
+        <h3>Domenica 11 ottobre</h3>
+        <div class="plan-line"><span class="h">13.30</span><span class="d">Accoglienza partecipanti</span></div>
+        <div class="plan-line"><span class="h">14.00</span><span class="d">Apertura Convention</span></div>
+        <div class="plan-line"><span class="h">19.00</span><span class="d">Conclusione della prima giornata</span></div>
+        <div class="plan-line"><span class="h">Sera</span><span class="d">Cena in hotel e intrattenimento musicale</span></div>
+      </div>
+      <div class="plan-day">
+        <h3>Lunedì 12 ottobre</h3>
+        <div class="plan-line"><span class="h">09.00</span><span class="d">Inizio seconda giornata</span></div>
+        <div class="plan-line"><span class="h">13.30</span><span class="d">Pranzo in hotel</span></div>
+        <div class="plan-line"><span class="h">17.30</span><span class="d">Chiusura della Convention</span></div>
+      </div>
+    </div>
+
+    <div class="dress" style="text-align:left">
+      <p class="eyebrow">Dress code</p>
+      <p><b>Domenica:</b> il look in cui ti senti al meglio, come per un'occasione speciale.</p>
+      <p><b>Lunedì:</b> pantalone o gonna, alla maglietta pensiamo noi!</p>
+    </div>
+  </div>
+</section>
+
+<section class="hall">
+  <div class="wrap">
+    <div class="window">
+      <span class="window-cap">Vista dal finestrino</span>
+    </div>
+    <h2>Da qui si intravede.<br><b>A Milano Marittima, prenderà forma.</b></h2>
+    <p>
+      La Convention Nazionale sarà il primo momento ufficiale di presentazione
+      delle novità Recharge Me.
+    </p>
+    <p>
+      Nuovi prodotti e nuovi protocolli nati da mesi di sviluppo e costruiti
+      per ampliare il Sistema Skin Longevity.
+    </p>
+    <p class="last">L'11 ottobre li presenteremo per la prima volta.</p>
+  </div>
+</section>
+
+<section id="ospiti">
+  <div class="wrap center">
+    <div class="sec-head">
+      <p class="eyebrow">A bordo con te</p>
+      <h2>Professionisti, competenze <b>e nuove prospettive</b></h2>
+      <p>
+        Un confronto multidisciplinare per approfondire la longevità della pelle
+        e comprendere come sostenere la pelle nel tempo.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <img class="reveal-photo" src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-nadia.jpg?v=1789547434" alt="Nadia Kuznetsova" width="640" height="800">
+      <div class="reveal-body">
+        <span class="tag">Primo ospite svelato</span>
+        <h3>Nadia Kuznetsova</h3>
+        <p>
+          FaceTrainer, facialist e postural instructor. Ha ideato un metodo di allenamento
+          del viso che oggi segue una community di quasi 200.000 persone, costruito sul
+          rapporto tra postura, muscolatura e aspetto della pelle.
+        </p>
+        <p>
+          In sala porterà il suo approccio al viso: cosa succede sotto la pelle,
+          e come questo cambia quello che si vede sopra.
+        </p>
+        <p class="next">Gli altri nomi in arrivo · stay tuned</p>
+      </div>
+    </div>
+
+    <div class="past">
+      <p class="eyebrow">Sul palco delle scorse edizioni</p>
+      <div class="past-names">
+        <span>Serena Missori</span>
+        <span>Alessandro Gelli</span>
+        <span>Michele Bonaccorso</span>
+        <span>Ennio Tasciotti</span>
+      </div>
+      <p class="past-note">
+        Medici e ricercatori che hanno già portato il proprio lavoro davanti alla nostra platea.
+        Il livello del confronto è questo.
+      </p>
+    </div>
+
+    <div class="cta-block cta-mid" style="margin-top:clamp(40px,5vw,58px)">
+      <a class="btn" href="#checkin">Prenota il tuo posto</a>
+      <p class="urgency">Iscrizioni aperte fino al <b>24 settembre</b></p>
+    </div>
+  </div>
+</section>
+
+<section id="gate">
+  <div class="wrap center">
+    <div class="sec-head">
+      <p class="eyebrow">Gate</p>
+      <h2>Premier &amp; Suites <b>· Milano Marittima</b></h2>
+    </div>
+
+    <img class="hotel-img" src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/convention-hotel.jpg?v=1789547435"
+         alt="Hotel Premier &amp; Suites, Milano Marittima: piscina esterna, lettini e architettura curva dell'hotel"
+         width="1600" height="900">
+
+    <div class="venue-card">
+      <span class="stars">★★★★★</span>
+      <h3>Hotel Premier &amp; Suites</h3>
+      <address>Traversa VII Mare, 15 · 48015 Milano Marittima (RA)</address>
+      <a class="maps" href="https://www.google.com/maps/search/?api=1&amp;query=Hotel%20Premier%20%26%20Suites%20Traversa%20VII%20Mare%2015%20Milano%20Marittima"
+         target="_blank" rel="noopener">Apri su Google Maps</a>
+    </div>
+
+    <div class="venue-copy">
+      <p>
+        Un hotel cinque stelle a pochi passi dal mare, scelto per creare un'esperienza
+        che accompagni l'intera Convention.
+      </p>
+      <p>
+        Formazione, momenti di confronto, cena ed Experience Recharge Me saranno concentrati
+        nella stessa location, per vivere le due giornate senza interruzioni e dedicarsi
+        completamente all'esperienza.
+      </p>
+      <p class="rooms-note">
+        Le camere presso Premier &amp; Suites sono disponibili in numero limitato e saranno
+        assegnate in ordine di conferma. A esaurimento disponibilità, il pernottamento sarà
+        previsto presso Hotel Le Palme ★★★★, struttura partner della Convention.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="fare">
+  <div class="wrap">
+    <p class="eyebrow">Il biglietto</p>
+    <div class="price-box">
+      <p class="amount">€ <b>240</b></p>
+      <p class="fare-lede">che vengono omaggiati</p>
+    </div>
+    <p class="fare-copy">
+      La quota di partecipazione viene interamente riconosciuta in prodotti Recharge Me
+      secondo le condizioni previste.
+    </p>
+    <p class="single-note">
+      La quota comprende la sistemazione in camera doppia condivisa. Preferisci la camera singola?
+      È disponibile su richiesta, salvo disponibilità, con un supplemento di 50 €.
+    </p>
+
+    <details class="terms">
+      <summary>Condizioni</summary>
+      <div class="body">
+        <ul>
+          <li>Riservato esclusivamente a titolari e dipendenti del centro, non a familiari o accompagnatori.</li>
+          <li>Valido solo in caso di partecipazione completa, dall'inizio delle ore 14.00 dell'11 ottobre fino alla fine dell'evento, il 12 ottobre alle 17.30.</li>
+          <li>Utilizzabile esclusivamente su prodotti Recharge Me in gamma al momento dell'iscrizione, escluse novità e offerte o promozioni.</li>
+          <li>Il voucher è da utilizzare entro dicembre 2026.</li>
+          <li>La quota comprende la sistemazione in camera doppia condivisa. Su richiesta e previa disponibilità è possibile prenotare una camera singola con un supplemento di €50, non rimborsabile né convertibile in prodotti Recharge Me.</li>
+        </ul>
+      </div>
+    </details>
+
+    <div class="cta-block cta-mid" style="margin-top:clamp(36px,4.6vw,50px)">
+      <a class="btn" href="#checkin">Prenota il tuo posto</a>
+      <p class="urgency">Iscrizioni aperte fino al <b>24 settembre</b> · Posti e camere limitati</p>
+    </div>
+  </div>
+</section>
+
+<section class="checkin" id="checkin">
+  <div class="wrap col">
+    <p class="eyebrow">Check in</p>
+    <h2>Prenota il tuo <b>posto a bordo</b></h2>
+    <p class="when">Skin Longevity in Action<br>11–12 ottobre 2026 · Milano Marittima</p>
+    <p class="sub">
+      Compila i dati richiesti per inviare la tua richiesta di partecipazione.
+      Il team Recharge Me ti ricontatterà con tutte le informazioni necessarie
+      per completare l'iscrizione. I posti e le camere disponibili sono limitati.
+    </p>
+
+    <form id="full" method="post" action="/pages/convention-skin-longevity#checkin" accept-charset="UTF-8">
+      <input type="hidden" name="form_type" value="contact">
+      <input type="hidden" name="utf8" value="✓">
+      <div class="field">
+        <label for="nome">Nome e cognome</label>
+        <input id="nome" name="contact[name]" type="text" placeholder="Il tuo nome" required>
+      </div>
+      <div class="field">
+        <label for="attivita">Nome attività</label>
+        <input id="attivita" name="contact[Nome attività]" type="text" placeholder="Il tuo centro o istituto" required>
+      </div>
+      <div class="field">
+        <label for="telefono">Telefono</label>
+        <input id="telefono" name="contact[phone]" type="tel" placeholder="Per richiamarti" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="contact[email]" type="email" placeholder="Per la conferma" required>
+      </div>
+      <div class="field">
+        <label for="persone">Numero di partecipanti</label>
+        <select id="persone" name="contact[Numero di partecipanti]">
+          <option value="1">1 persona</option>
+          <option value="2">2 persone</option>
+          <option value="3">3 persone</option>
+          <option value="4">4 persone</option>
+          <option value="5 o più">5 o più persone</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="note">Intolleranze, allergie o note</label>
+        <input id="note" name="contact[body]" type="text" placeholder="Se ce ne sono, scrivile qui">
+      </div>
+      <button class="btn" id="send" type="submit">Prenota il tuo posto</button>
+      <p class="callback">Ti richiamiamo entro 24 ore per confermare posto e camera.</p>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <h3>Richiesta inviata</h3>
+      <p id="thanks-body">
+        Grazie, abbiamo ricevuto la tua richiesta di partecipazione.
+        Ti richiamiamo entro 24 ore per confermare posto e camera.
+      </p>
+      <p id="thanks-foot">Ci vediamo l'11 e il 12 ottobre a Milano Marittima.</p>
+    </div>
+
+    <p class="wa-num">
+      Preferisci scriverci? Siamo su WhatsApp al
+      <a id="wa" href="#" target="_blank" rel="noopener">+39 351 651 3743</a>
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span class="fm">Recharge Me · Skin Longevity in Action</span>
+    <span>11–12 ottobre 2026 · Hotel Premier &amp; Suites, Milano Marittima (RA)</span>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a class="btn" href="#checkin">Prenota il tuo posto</a>
+  <small>Iscrizioni fino al 24 settembre · Quota restituita in prodotti</small>
+</div>
+
+<script>
+(function(){
+  var WA = '393516513743';
+  var wa = document.getElementById('wa');
+  if (wa) wa.href = 'https://wa.me/' + WA;
+
+  // Shopify processa il form contatti e rimanda qui con ?contact_posted=true
+  if (/[?&]contact_posted=true/.test(window.location.search)) {
+    var form = document.getElementById('full');
+    var thanks = document.getElementById('thanks');
+    if (form) form.hidden = true;
+    if (thanks) {
+      thanks.hidden = false;
+      thanks.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+})();
+</script>
+</div>

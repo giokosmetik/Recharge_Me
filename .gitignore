@@ -1,0 +1,4 @@
+# artefatti di verifica locale (screenshot, anteprime, binari)
+build/*.png
+build/preview*.html
+build/test-render.html
