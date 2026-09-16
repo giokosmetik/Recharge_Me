@@ -46,3 +46,19 @@ Rendering provato con Chromium a 1440px e 390px dentro un harness che replica il
 wrapper del tema: larghezza piena, nessun overflow orizzontale, h1 del tema
 nascosto, barra sticky solo sotto 760px, tutti gli asset caricati. L'HTML salvato
 è stato riletto dall'Admin API e confrontato con il sorgente.
+
+## Opzionale: passare al layout standalone
+
+I file in `theme/` rendono la landing una pagina a tutta pagina, senza header e
+footer del tema, come le altre landing dello store. Vanno incollati a mano nel
+tema pubblicato (Online Store > Temi > Modifica codice), perché le scritture sul
+tema live sono bloccate lato integrazione.
+
+1. `layout/theme.convention.liquid` — nuovo file in *Layout*
+2. `templates/page.convention.liquid` — nuovo file in *Templates*
+3. Assegnare il template `convention` alla pagina (via admin o `pageUpdate`)
+
+Il body della pagina non va toccato: resta identico. Le regole `:has(...)` che
+neutralizzano il container del tema diventano semplicemente inerti, perché quegli
+antenati non esistono più. La modifica è reversibile: basta rimettere il template
+di default sulla pagina.

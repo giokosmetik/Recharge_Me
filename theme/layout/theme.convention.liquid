@@ -1,0 +1,37 @@
+{%- comment -%}
+  Layout standalone per la landing Convention.
+  Niente header, footer o CSS del tema: la landing porta con sé tutto il proprio stile.
+  content_for_header è obbligatorio per Shopify, non rimuoverlo.
+{%- endcomment -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>{{ page_title }}</title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page_title | escape }}">
+    <meta property="og:url" content="{{ canonical_url }}">
+
+    {{ content_for_header }}
+
+    <style>
+      html { -webkit-text-size-adjust: 100%; }
+      body { margin: 0; background: #FDFCFA; }
+    </style>
+  </head>
+
+  <body>
+    {{ content_for_layout }}
+  </body>
+</html>
