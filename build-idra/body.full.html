@@ -106,14 +106,17 @@
   .compare{background:var(--wash)}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.6vw,30px);max-width:1000px;margin-inline:auto;text-align:left}
   .ccard{background:var(--paper);padding:clamp(26px,3.2vw,38px)}
-  .ccard.wrinkle{background:var(--sand)}
+  .ccard.wrinkle{background:var(--blue);color:#fff}
   .cdiag{width:100%;height:78px;display:block;margin-bottom:24px}
   .ctag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--blue);padding:6px 15px}
-  .ccard.wrinkle .ctag{background:#7C8B97}
+  .ccard.wrinkle .ctag{background:#fff;color:var(--blue)}
   .csub{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 18px}
+  .ccard.wrinkle .csub{color:rgba(255,255,255,.75)}
   .cline{padding:12px 0;border-bottom:1px solid rgba(34,56,74,.12);font-size:15.5px;color:var(--mute)}
   .cline:last-child{border-bottom:0}
   .cline b{color:var(--ink);font-weight:600}
+  .ccard.wrinkle .cline{color:rgba(255,255,255,.88);border-bottom-color:rgba(255,255,255,.24)}
+  .ccard.wrinkle .cline b{color:#fff}
 
   /* ERRORI */
   .errors-sec{background:var(--green)}
@@ -135,6 +138,7 @@
   .step .pr small{display:block;font-weight:300;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
   .step .pr span{display:block;font-weight:300;font-size:15.5px;color:var(--mute);margin-top:4px}
   .step.extra{background:var(--green);padding-block:22px;margin-top:16px;border-bottom:0}
+  .step.extra+.step.extra{margin-top:0;border-top:1px solid rgba(90,125,95,.22)}
   .step.extra .n{color:var(--green-deep)}
   .step.extra img{background:#fff}
 
@@ -147,7 +151,7 @@
   .focus p{color:#4D6454}
   .focus p+p{margin-top:14px}
 
-  /* ROUTINE */
+  /* RITUALI */
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,28px);align-items:stretch}
   .plan{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--rule);text-align:left}
   .plan.best{border-color:var(--deep)}
@@ -268,7 +272,7 @@ Una piccola linea più visibile non è per forza una nuova ruga: spesso è una p
 E cambia completamente quello che serve fare.
 </p>
 <div class="cta-block">
-<a class="btn" href="#routine">Scegli la tua routine</a>
+<a class="btn" href="#rituali">Scegli il tuo rituale</a>
 <p class="cta-note">Rituale Idratazione Profonda · tre livelli, dal quotidiano al completo</p>
 </div>
 </div>
@@ -276,8 +280,8 @@ E cambia completamente quello che serve fare.
 
 <div class="ticker" aria-hidden="true">
 <div class="ticker-track">
-<span>Idratazione profonda</span><span>Barriera cutanea</span><span>Microbiota in equilibrio</span><span>Esosomi da Centella</span><span>BioSuRice®</span><span>Skin Longevity</span>
-<span>Idratazione profonda</span><span>Barriera cutanea</span><span>Microbiota in equilibrio</span><span>Esosomi da Centella</span><span>BioSuRice®</span><span>Skin Longevity</span>
+<span>Idratazione profonda</span><span>Barriera cutanea</span><span>Microbiota in equilibrio</span><span>Esosomi da Centella Asiatica</span><span>BioSuRice®</span><span>Skin Longevity</span>
+<span>Idratazione profonda</span><span>Barriera cutanea</span><span>Microbiota in equilibrio</span><span>Esosomi da Centella Asiatica</span><span>BioSuRice®</span><span>Skin Longevity</span>
 </div>
 </div>
 
@@ -326,9 +330,9 @@ E cambia completamente quello che serve fare.
 </div>
 <div class="ccard wrinkle">
 <svg class="cdiag" viewBox="0 0 300 78" role="img" aria-label="Solco profondo che coinvolge anche il derma">
-<rect x="0" y="10" width="300" height="32" fill="#D3DBE1"></rect>
-<path d="M0 42 H128 L150 66 L172 42 H300" stroke="#7C8B97" stroke-width="1.7" fill="none"></path>
-<path d="M0 62 Q60 60 110 62 M190 62 Q240 60 300 62" stroke="#A8B4BD" stroke-width="1.2" fill="none"></path>
+<rect x="0" y="10" width="300" height="32" fill="#5A869E"></rect>
+<path d="M0 42 H128 L150 66 L172 42 H300" stroke="#FFFFFF" stroke-width="1.7" fill="none"></path>
+<path d="M0 62 Q60 60 110 62 M190 62 Q240 60 300 62" stroke="#9DBDCD" stroke-width="1.2" fill="none"></path>
 </svg>
 <span class="ctag">Ruga</span>
 <p class="csub">Quella che si forma nel tempo</p>
@@ -351,7 +355,7 @@ E cambia completamente quello che serve fare.
 <div class="err"><span class="n">01</span><div><h3>Detergere in modo troppo aggressivo</h3><p>La pelle va detersa, non privata delle sue difese naturali. Se dopo la pulizia la pelle tira, la detersione è troppo aggressiva.</p></div></div>
 <div class="err"><span class="n">02</span><div><h3>Usare acqua troppo calda</h3><p>Vale per il viso e per il corpo: scegli acqua tiepida.</p></div></div>
 <div class="err"><span class="n">03</span><div><h3>Pensare che bere acqua basti</h3><p>Bere è importante per la salute generale, ma da solo non basta a mantenere la pelle idratata. Serve anche aiutarla a trattenere l'acqua e a preservare la barriera.</p></div></div>
-<div class="err"><span class="n">04</span><div><h3>Stressare la pelle con routine eccessive</h3><p>Esfoliazioni frequenti e troppi attivi insieme possono irritare la pelle e alterarne l'equilibrio, microbiota compreso.</p></div></div>
+<div class="err"><span class="n">04</span><div><h3>Stressare la pelle con rituali eccessivi</h3><p>Esfoliazioni frequenti e troppi attivi insieme possono irritare la pelle e alterarne l'equilibrio, microbiota compreso.</p></div></div>
 </div>
 </div>
 </section>
@@ -385,9 +389,14 @@ E cambia completamente quello che serve fare.
 <span class="pr"><small>Crema</small>Regen-Age<span>Texture nutriente. Chiude il rituale e sostiene la pelle nel tempo.</span></span>
 </div>
 <div class="step extra">
-<span class="n">+</span>
+<span class="n">05</span>
 <img src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/13.png?v=1762789360" alt="Skin Balance Exosome Mask" loading="lazy">
 <span class="pr"><small>2 volte a settimana</small>Skin Balance<span>La maschera a texture cremosa nutriente, al posto della crema.</span></span>
+</div>
+<div class="step extra">
+<span class="n">06</span>
+<img src="https://cdn.shopify.com/s/files/1/0903/3144/7673/files/19.png?v=1762789392" alt="Vital NAD+" loading="lazy">
+<span class="pr"><small>Ogni giorno, dall'interno</small>Vital NAD+<span>L'integratore che accompagna il rituale viso con un sostegno quotidiano dall'interno.</span></span>
 </div>
 </div>
 </div>
@@ -407,11 +416,11 @@ E cambia completamente quello che serve fare.
 </div>
 </section>
 
-<section id="routine">
+<section id="rituali">
 <div class="wrap center">
 <div class="sec-head">
 <p class="eyebrow">Tre livelli</p>
-<h2>Scegli <span class="it">la tua routine</span></h2>
+<h2>Scegli <span class="it">il tuo rituale</span></h2>
 <p>Lo stesso rituale, con un impegno diverso. Si parte dal quotidiano e si aggiunge solo quello che serve alla tua pelle.</p>
 </div>
 <div class="plans">
@@ -423,10 +432,11 @@ E cambia completamente quello che serve fare.
 <p class="who">Il rituale quotidiano, mattina e sera. Quattro gesti, tutti i giorni.</p>
 <p class="price">€ 255</p>
 <ul class="has">
+<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 <li><b>Hydra</b> · siero spray idratante</li>
 <li><b>GABA+</b> · siero cosmeceutico 30 ml</li>
 <li><b>Regen-Age</b> · crema viso 50 ml</li>
-<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
+<li><b>Modo d'uso</b> · la guida al rituale <span class="om">in regalo</span></li>
 </ul>
 <a class="btn btn-line" href="/products/idratazione-profonda-essential">Scegli Essential</a>
 </div>
@@ -439,11 +449,12 @@ E cambia completamente quello che serve fare.
 <p class="who">Il quotidiano più il gesto intensivo, almeno due volte a settimana.</p>
 <p class="price">€ 329</p>
 <ul class="has">
+<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 <li><b>Hydra</b> · siero spray idratante</li>
 <li><b>GABA+</b> · siero cosmeceutico 30 ml</li>
 <li><b>Regen-Age</b> · crema viso 50 ml</li>
 <li><b>Skin Balance</b> · maschera viso 50 ml</li>
-<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
+<li><b>Modo d'uso</b> · la guida al rituale <span class="om">in regalo</span></li>
 </ul>
 <a class="btn" href="/products/idratazione-profonda-intensive">Scegli Intensive</a>
 </div>
@@ -456,12 +467,13 @@ E cambia completamente quello che serve fare.
 <p class="who">Il rituale intensivo più il sostegno dall'interno, ogni giorno.</p>
 <p class="price">€ 395</p>
 <ul class="has">
+<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 <li><b>Hydra</b> · siero spray idratante</li>
 <li><b>GABA+</b> · siero cosmeceutico 30 ml</li>
 <li><b>Regen-Age</b> · crema viso 50 ml</li>
 <li><b>Skin Balance</b> · maschera viso 50 ml</li>
 <li><b>Vital NAD+</b> · 30 capsule</li>
-<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
+<li><b>Modo d'uso</b> · la guida al rituale <span class="om">in regalo</span></li>
 </ul>
 <a class="btn btn-line" href="/products/idratazione-profonda-completa">Scegli Completa</a>
 </div>
@@ -532,11 +544,11 @@ E cambia completamente quello che serve fare.
 </div>
 <div class="faq">
 <details class="q"><summary>Le piccole linee che vedo d'inverno sono rughe?</summary><div class="a"><p>Non necessariamente. Quando lo strato superficiale della pelle è meno idratato, le piccole linee diventano più visibili anche se la struttura del derma non è cambiata. Una linea da disidratazione chiede idratazione e protezione della barriera; una ruga chiede un percorso costante, dentro e fuori.</p></div></details>
-<details class="q"><summary>Perché Affinity è in regalo?</summary><div class="a"><p>Perché è il primo gesto del rituale e nessuna routine funziona senza. La detersione troppo aggressiva è uno degli errori più comuni: se dopo la pulizia la pelle tira, il problema inizia lì.</p></div></details>
+<details class="q"><summary>Perché Affinity è in regalo?</summary><div class="a"><p>Perché è il primo gesto del rituale e nessun rituale funziona senza. La detersione troppo aggressiva è uno degli errori più comuni: se dopo la pulizia la pelle tira, il problema inizia lì.</p></div></details>
 <details class="q"><summary>Quale livello fa per me?</summary><div class="a"><p><b>Essential</b> se vuoi un gesto quotidiano semplice, mattina e sera. <b>Intensive</b> se la pelle è messa alla prova da freddo, aria secca e riscaldamento e ha bisogno di un gesto più intenso. <b>Completa</b> se vuoi affiancare al rituale anche il sostegno dall'interno.</p><p>Nel dubbio, il tuo Salon Partner sceglie con te.</p></div></details>
 <details class="q"><summary>È adatto anche a pelli sensibili?</summary><div class="a"><p>Sì. Gli attivi della linea sono stati sviluppati per rispettare le pelli più delicate e aiutano a ridurre rossori e sensazioni di discomfort.</p></div></details>
 <details class="q"><summary>Se la pelle è molto secca posso fare di più?</summary><div class="a"><p>Sì: arricchisci il rituale con il siero <b>Vit E</b>, applicato puro o miscelato alla crema. Dona luminosità, morbidezza e un'intensa azione antiossidante e lenitiva.</p></div></details>
-<details class="q"><summary>Quanto tempo serve per vedere qualcosa?</summary><div class="a"><p>Il comfort si percepisce presto: la pelle tira meno e appare più morbida. Il resto è una questione di costanza — una routine semplice, seguita ogni giorno, vale più di un trattamento intensivo occasionale.</p></div></details>
+<details class="q"><summary>Quanto tempo serve per vedere qualcosa?</summary><div class="a"><p>Il comfort si percepisce presto: la pelle tira meno e appare più morbida. Il resto è una questione di costanza — un rituale semplice, seguito ogni giorno, vale più di un trattamento intensivo occasionale.</p></div></details>
 </div>
 </div>
 </section>
@@ -547,7 +559,7 @@ E cambia completamente quello che serve fare.
 <h2 style="margin-top:18px">La strategia <span class="it">va costruita su di te</span></h2>
 <p>Età, ormoni, alimentazione, stile di vita e tipo di pelle: prendersi cura della pelle significa anche preservare ogni giorno le condizioni che le permettono di mantenersi sana e confortevole.</p>
 <div class="cta-block">
-<a class="btn btn-light" href="#routine">Scegli la tua routine</a>
+<a class="btn btn-light" href="#rituali">Scegli il tuo rituale</a>
 <p class="cta-note">Hai dubbi su quale livello fa per te? Il tuo Salon Partner sceglie con te.</p>
 </div>
 </div>
@@ -562,7 +574,7 @@ E cambia completamente quello che serve fare.
 
 
 <div class="sticky">
-<a class="btn" href="#routine">Scegli la tua routine</a>
+<a class="btn" href="#rituali">Scegli il tuo rituale</a>
 <small>Essential € 255 · Intensive € 329 · Completa € 395</small>
 </div>
 
