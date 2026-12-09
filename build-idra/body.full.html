@@ -10,6 +10,7 @@
 .rte:has(#rcm-idra){max-width:none!important;margin:0!important;padding:0!important}
 #rcm-idra{box-sizing:border-box;width:100%;display:block;text-align:initial}
 #rcm-idra [id]{scroll-margin-top:96px}
+@keyframes rcm-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 #rcm-idra{
   &{
@@ -22,7 +23,7 @@
     --wash2:#D8E7F0;
     --green:#E3F0E3;
     --green-deep:#5A7D5F;
-    --sand:#EFEAE3;
+    --sand:#E4E9ED;
     --mute:#6E808D;
     --rule:#D5E2EA;
     --serif:"Cormorant Garamond",Georgia,serif;
@@ -85,7 +86,6 @@
     padding-inline:28px;white-space:nowrap;
   }
   .ticker span::after{content:"·";margin-left:28px;color:var(--green)}
-  @keyframes rcm-slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* FACTS */
   .facts{display:grid;gap:clamp(20px,2.6vw,28px);max-width:960px;margin-inline:auto;text-align:left}
@@ -109,7 +109,7 @@
   .ccard.wrinkle{background:var(--sand)}
   .cdiag{width:100%;height:78px;display:block;margin-bottom:24px}
   .ctag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:var(--blue);padding:6px 15px}
-  .ccard.wrinkle .ctag{background:#8C7F70}
+  .ccard.wrinkle .ctag{background:#7C8B97}
   .csub{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:16px 0 18px}
   .cline{padding:12px 0;border-bottom:1px solid rgba(34,56,74,.12);font-size:15.5px;color:var(--mute)}
   .cline:last-child{border-bottom:0}
@@ -134,7 +134,7 @@
   .step .pr{font-size:18px;font-weight:600}
   .step .pr small{display:block;font-weight:300;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
   .step .pr span{display:block;font-weight:300;font-size:15.5px;color:var(--mute);margin-top:4px}
-  .step.extra{background:var(--green);padding-inline:20px;margin-top:16px;border-bottom:0}
+  .step.extra{background:var(--green);padding-block:22px;margin-top:16px;border-bottom:0}
   .step.extra .n{color:var(--green-deep)}
   .step.extra img{background:#fff}
 
@@ -220,11 +220,6 @@
     padding:34px clamp(20px,4vw,56px);gap:20px;text-align:center;
     font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--green-deep);
   }
-  .medical{
-    max-width:70ch;margin:0 auto;padding:36px clamp(20px,4vw,56px);
-    font-size:13px;color:var(--mute);line-height:1.6;text-align:center;
-  }
-  .medical b{color:var(--ink)}
 
   .sticky{
     position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;background:var(--paper);
@@ -331,9 +326,9 @@ E cambia completamente quello che serve fare.
 </div>
 <div class="ccard wrinkle">
 <svg class="cdiag" viewBox="0 0 300 78" role="img" aria-label="Solco profondo che coinvolge anche il derma">
-<rect x="0" y="10" width="300" height="32" fill="#E2D9CD"></rect>
-<path d="M0 42 H128 L150 66 L172 42 H300" stroke="#8C7F70" stroke-width="1.7" fill="none"></path>
-<path d="M0 62 Q60 60 110 62 M190 62 Q240 60 300 62" stroke="#B5A795" stroke-width="1.2" fill="none"></path>
+<rect x="0" y="10" width="300" height="32" fill="#D3DBE1"></rect>
+<path d="M0 42 H128 L150 66 L172 42 H300" stroke="#7C8B97" stroke-width="1.7" fill="none"></path>
+<path d="M0 62 Q60 60 110 62 M190 62 Q240 60 300 62" stroke="#A8B4BD" stroke-width="1.2" fill="none"></path>
 </svg>
 <span class="ctag">Ruga</span>
 <p class="csub">Quella che si forma nel tempo</p>
@@ -428,10 +423,10 @@ E cambia completamente quello che serve fare.
 <p class="who">Il rituale quotidiano, mattina e sera. Quattro gesti, tutti i giorni.</p>
 <p class="price">€ 255</p>
 <ul class="has">
-<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 <li><b>Hydra</b> · siero spray idratante</li>
 <li><b>GABA+</b> · siero cosmeceutico 30 ml</li>
 <li><b>Regen-Age</b> · crema viso 50 ml</li>
+<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 </ul>
 <a class="btn btn-line" href="/products/idratazione-profonda-essential">Scegli Essential</a>
 </div>
@@ -444,11 +439,11 @@ E cambia completamente quello che serve fare.
 <p class="who">Il quotidiano più il gesto intensivo, almeno due volte a settimana.</p>
 <p class="price">€ 329</p>
 <ul class="has">
-<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 <li><b>Hydra</b> · siero spray idratante</li>
 <li><b>GABA+</b> · siero cosmeceutico 30 ml</li>
 <li><b>Regen-Age</b> · crema viso 50 ml</li>
 <li><b>Skin Balance</b> · maschera viso 50 ml</li>
+<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 </ul>
 <a class="btn" href="/products/idratazione-profonda-intensive">Scegli Intensive</a>
 </div>
@@ -461,12 +456,12 @@ E cambia completamente quello che serve fare.
 <p class="who">Il rituale intensivo più il sostegno dall'interno, ogni giorno.</p>
 <p class="price">€ 395</p>
 <ul class="has">
-<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 <li><b>Hydra</b> · siero spray idratante</li>
 <li><b>GABA+</b> · siero cosmeceutico 30 ml</li>
 <li><b>Regen-Age</b> · crema viso 50 ml</li>
 <li><b>Skin Balance</b> · maschera viso 50 ml</li>
 <li><b>Vital NAD+</b> · 30 capsule</li>
+<li><b>Affinity</b> · latte detergente <span class="om">in regalo</span></li>
 </ul>
 <a class="btn btn-line" href="/products/idratazione-profonda-completa">Scegli Completa</a>
 </div>
@@ -565,7 +560,6 @@ E cambia completamente quello che serve fare.
 <div>Consulenza gratuita</div>
 </div>
 
-<p class="medical"><b>Quando rivolgersi al medico.</b> Se rossori, prurito, secchezza intensa o altri sintomi persistono, chiedi una valutazione dermatologica. La consulenza cosmetica non la sostituisce.</p>
 
 <div class="sticky">
 <a class="btn" href="#routine">Scegli la tua routine</a>

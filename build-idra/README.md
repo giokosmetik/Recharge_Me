@@ -41,6 +41,15 @@ Sezioni: hero · ticker scorrevole · cosa succede alla pelle · linea vs ruga �
 4 errori · il rituale · focus BioSuRice · le tre routine · fuori e dentro ·
 test di efficacia · FAQ accordion · CTA finale · barra rassicurazioni.
 
+Nelle card il prodotto in regalo chiude la lista, dopo quelli a pagamento;
+nel rituale e nei metafield `modo_d_uso` Affinity resta il primo step.
+
+`@keyframes` sta a livello globale, fuori dal blocco `#rcm-idra`: dentro una
+regola annidata è invalido e il browser lo scarta, quindi il ticker non scorreva.
+
+La colonna "ruga" usa un neutro freddo (#E4E9ED) della stessa famiglia del fondo:
+il beige stonava, e il verde è riservato ai prodotti.
+
 ## Scelte tecniche
 
 CSS annidato sotto `#rcm-idra`, container del tema neutralizzato via `:has()`,
@@ -67,6 +76,11 @@ precedenti.
 **Non compilati:** `review_1..4`. Sono testimonianze clienti: copiarle da GABA+
 o Regen-Age significherebbe attribuire a questi bundle recensioni scritte per
 altri prodotti. Vanno scritte o raccolte per questi rituali.
+
+## Rimosso su richiesta
+
+Il disclaimer "Quando rivolgersi al medico", che veniva dalla guida Missori.
+Resta valido come nota su schede prodotto o materiali informativi.
 
 ## Da valutare
 
