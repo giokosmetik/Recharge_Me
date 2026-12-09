@@ -6,43 +6,36 @@ rituale n. 4 del *Rituale Quotidiano di Longevità · Viso* (pag. 8) e dalla
 
 - Pagina: `/pages/idratazione-profonda` — `gid://shopify/Page/722707874169` — **in bozza**
 - Bundle (tutti **in bozza**):
-  - Essential — `idratazione-profonda-essential` — €369
-  - Intensive — `idratazione-profonda-intensive` — €445
-  - Completa — `idratazione-profonda-completa` — €509
+  - Essential — `idratazione-profonda-essential` — €255
+  - Intensive — `idratazione-profonda-intensive` — €329
+  - Completa — `idratazione-profonda-completa` — €395
 
 ## Le tre routine
 
 | Fase | Essential | Intensive | Completa |
 |---|---|---|---|
-| Detersione | Affinity €37 | • | • |
+| Detersione | Affinity **in regalo** | • | • |
 | Siero spray | Hydra €57 | • | • |
-| Siero occhi | Eye Lift €78 | • | • |
 | Siero cosmeceutico | GABA+ €107 | • | • |
 | Crema | Regen-Age €94 | • | • |
 | Maschera 2×/sett. | — | Skin Balance €78 | • |
 | Integratore | — | — | Vital NAD+ €67 |
-| Somma singoli | €373 | €451 | €518 |
-| Prezzo bundle | €369 | €445 | €509 |
+| Somma a pagamento | €258 | €336 | €403 |
+| Prezzo bundle | €255 | €329 | €395 |
 
-Prezzi tarati sulla convenzione dello store: i kit non scontano, arrotondano
-(Beauty Box Hydra: somma €139 → €138). La leva è l'omaggio, come su Pro Lift.
+Eye Lift è fuori dai rituali: è contorno occhi, un'altra esigenza, e gonfiava
+l'ingresso di €78. Affinity è in regalo con ogni livello — è la leva, al posto
+dello sconto sul prezzo, come su Pro Lift.
 
-## Scelte tecniche
+Le card elencano per intero il contenuto di ogni livello, non "tutto l'Essential
+più…": chi compra vede subito cosa riceve.
 
-Stessa impalcatura della landing Convention: tutto il CSS annidato sotto
-`#rcm-idra`, container del tema neutralizzato via `:has()`, HTML nel body della
-pagina perché le scritture sul tema pubblicato restano bloccate.
-
-Le card delle routine non usano un'immagine bundle — che non esiste — ma una
-fila delle foto prodotto reali già sul CDN. Nessun asset nuovo da produrre.
-
-Niente prezzi barrati: su prodotti nuovi senza storico un "da €373 a €369"
-ricade nella direttiva Omnibus, che impone di riferirsi al prezzo più basso
-praticato nei 30 giorni precedenti.
+Niente prezzi barrati: su prodotti nuovi senza storico ricadrebbero nella
+direttiva Omnibus, che impone di riferirsi al prezzo più basso dei 30 giorni
+precedenti.
 
 ## Da completare
 
 - Immagine di copertina per i tre bundle (ora nessuna)
-- Decidere l'omaggio, se si vuole replicare la leva di Pro Lift
 - Valutare la sovrapposizione con Beauty Box Hydra (€138)
 - Il potenziamento Vit E del PDF non è in pagina: aggiunto solo se serve
