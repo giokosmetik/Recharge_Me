@@ -4,8 +4,8 @@ Landing sull'idratazione profonda per `rechargemesystem.it`, costruita dal
 rituale n. 4 del *Rituale Quotidiano di Longevità · Viso* (pag. 8) e dalla
 *Guida Inverno · Rughe o pelle disidratata* della Dott.ssa Serena Missori.
 
-- Pagina: `/pages/idratazione-profonda` — `gid://shopify/Page/722707874169` — **in bozza**
-- Bundle (tutti **in bozza**):
+- Pagina: `/pages/idratazione-profonda` — `gid://shopify/Page/722707874169` — **online**
+- Bundle (tutti **attivi**, pubblicati su Online Store):
   - Essential — `idratazione-profonda-essential` — €255
   - Intensive — `idratazione-profonda-intensive` — €329
   - Completa — `idratazione-profonda-completa` — €395
@@ -14,7 +14,7 @@ rituale n. 4 del *Rituale Quotidiano di Longevità · Viso* (pag. 8) e dalla
 
 | Fase | Essential | Intensive | Completa |
 |---|---|---|---|
-| Detersione | Affinity **in regalo** | • | • |
+| Detersione | Affinity **in regalo** (primo step, primo in lista) | • | • |
 | Siero spray | Hydra €57 | • | • |
 | Siero cosmeceutico | GABA+ €107 | • | • |
 | Crema | Regen-Age €94 | • | • |
