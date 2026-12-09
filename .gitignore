@@ -1,4 +1,5 @@
-# artefatti di verifica locale (screenshot, anteprime, binari)
 build/*.png
 build/preview*.html
 build/test-render.html
+build-idra/*.png
+build-idra/preview*.html
